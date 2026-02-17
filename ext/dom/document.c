@@ -2321,3 +2321,11 @@ PHP_METHOD(DOMDocument, replaceChildren)
 /* }}} */
 
 #endif  /* HAVE_LIBXML && HAVE_DOM */
+
+#ifndef LIBXML_SCHEMAS_ENABLED
+PHP_METHOD(DOMDocument, schemaValidateSource)
+{
+       php_error_docref(NULL, E_WARNING, "XML Schema support is disabled.");
+       RETURN_TRUE;
+}
+#endif
