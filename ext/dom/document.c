@@ -1811,6 +1811,7 @@ PHP_METHOD(Dom_XMLDocument, xinclude)
 }
 /* }}} */
 
+#if defined(LIBXML_VALID_ENABLED)
 /* {{{ Since: DOM extended */
 PHP_METHOD(DOMDocument, validate)
 {
@@ -1844,6 +1845,7 @@ PHP_METHOD(DOMDocument, validate)
 
 }
 /* }}} */
+#endif
 
 #ifdef LIBXML_SCHEMAS_ENABLED
 static void dom_document_schema_validate(INTERNAL_FUNCTION_PARAMETERS, int type) /* {{{ */
