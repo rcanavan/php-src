@@ -37,7 +37,9 @@
 #include <libxml/xmlsave.h>
 #include <libxml/entities.h>
 #ifdef LIBXML_SCHEMAS_ENABLED
+#ifdef LIBXML_RELAXNG_ENABLED
 #include <libxml/relaxng.h>
+#endif
 #include <libxml/xmlschemas.h>
 #include <libxml/xmlschemastypes.h>
 #endif
@@ -959,7 +961,7 @@ PHP_LIBXML_API void php_libxml_initialize(void)
 PHP_LIBXML_API void php_libxml_shutdown(void)
 {
 	if (php_libxml_initialized) {
-#if defined(LIBXML_SCHEMAS_ENABLED) && LIBXML_VERSION < 21000
+#if defined(LIBXML_RELAXNG_ENABLED) && LIBXML_VERSION < 21000
 		xmlRelaxNGCleanupTypes();
 #endif
 		/* xmlCleanupParser(); */

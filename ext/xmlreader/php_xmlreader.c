@@ -312,7 +312,7 @@ char *_xmlreader_get_valid_file_path(char *source, char *resolved_path, int reso
 }
 /* }}} */
 
-#ifdef LIBXML_SCHEMAS_ENABLED
+#ifdef LIBXML_RELAXNG_ENABLED
 /* {{{ _xmlreader_get_relaxNG */
 static xmlRelaxNGPtr _xmlreader_get_relaxNG(char *source, size_t source_len, size_t type,
 											xmlRelaxNGValidityErrorFunc error_func,
@@ -399,7 +399,7 @@ static void xmlreader_free_resources(xmlreader_object *intern) {
 		xmlFreeTextReader(intern->ptr);
 		intern->ptr = NULL;
 	}
-#ifdef LIBXML_SCHEMAS_ENABLED
+#ifdef LIBXML_RELAXNG_ENABLED
 	if (intern->schema) {
 		xmlRelaxNGFree((xmlRelaxNGPtr) intern->schema);
 		intern->schema = NULL;
@@ -529,7 +529,7 @@ static void php_xmlreader_set_relaxng_schema(INTERNAL_FUNCTION_PARAMETERS, int t
 		RETURN_THROWS();
 	}
 	
-#ifdef LIBXML_SCHEMAS_ENABLED
+#ifdef LIBXML_RELAXNG_ENABLED
 	xmlreader_object *intern = Z_XMLREADER_P(ZEND_THIS);
 	if (intern->ptr) {
 		int retval = -1;
@@ -563,7 +563,7 @@ static void php_xmlreader_set_relaxng_schema(INTERNAL_FUNCTION_PARAMETERS, int t
 		RETURN_THROWS();
 	}
 #else
-	php_error_docref(NULL, E_WARNING, "No schema support built into libxml");
+	php_error_docref(NULL, E_WARNING, "No RELAX NG schema support built into libxml");
 	RETURN_FALSE;
 #endif
 }

@@ -28,7 +28,9 @@
 #include "internal_helpers.h"
 #include "dom_properties.h"
 #ifdef LIBXML_SCHEMAS_ENABLED
+#ifdef LIBXML_RELAXNG_ENABLED
 #include <libxml/relaxng.h>
+#endif
 #include <libxml/xmlschemas.h>
 #endif
 
@@ -1955,6 +1957,7 @@ PHP_METHOD(DOMDocument, schemaValidateSource)
 }
 /* }}} end dom_document_schema_validate */
 
+#ifdef LIBXML_RELAXNG_ENABLED
 static void dom_document_relaxNG_validate(INTERNAL_FUNCTION_PARAMETERS, int type) /* {{{ */
 {
 	zval *id;
@@ -2052,6 +2055,7 @@ PHP_METHOD(DOMDocument, relaxNGValidateSource)
 }
 /* }}} end dom_document_relaxNG_validate_xml */
 
+#endif
 #endif
 
 static void dom_load_html(INTERNAL_FUNCTION_PARAMETERS, int mode) /* {{{ */

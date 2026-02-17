@@ -1386,6 +1386,8 @@ PHP_MINFO_FUNCTION(dom)
 #endif
 #ifdef LIBXML_SCHEMAS_ENABLED
 	php_info_print_table_row(2, "Schema Support", "enabled");
+#endif
+#ifdef LIBXML_RELAXNG_ENABLED
 	php_info_print_table_row(2, "RelaxNG Support", "enabled");
 #endif
 	php_info_print_table_end();
